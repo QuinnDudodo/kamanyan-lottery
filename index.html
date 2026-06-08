@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安宁卡曼妍美容会所 · 抽奖开礼盒</title>
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <main class="phone-shell" id="app">
+      <header class="brand-bar">
+        <div
+          class="brand-mark"
+          role="img"
+          aria-label="安宁卡曼妍美容会所"
+          style="width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#111 url('./kamanyan-icon.png?v=4') center / cover no-repeat;overflow:hidden;"
+        ></div>
+        <div>
+          <strong>安宁卡曼妍美容会所</strong>
+          <span>美丽如您所愿 卡曼妍轻奢会所</span>
+        </div>
+        <button class="audio-btn" id="audioBtn" type="button" aria-label="关闭音效">♪</button>
+      </header>
+
+      <section class="screen screen-home is-active" data-screen="home">
+        <button class="rule-pill" id="openRuleTop" type="button">? 规则</button>
+        <div class="hero-tags">
+          <span>♥ 限时福利</span>
+          <span>◆ 会员感谢礼</span>
+        </div>
+        <h1>轻盈一夏<br /><em>女神抽好礼</em></h1>
+        <p class="lead"><strong>100%</strong> 中奖 · 至臻焕肤礼包等你解锁</p>
+
+        <div class="gift-stage home-gift">
+          <span class="value-bubble" data-prize-home-value>✦ 价值 ¥4,940</span>
+          <span class="speech-bubble">惊喜好礼等你开启</span>
+          <div class="gift-box gift-pink" aria-hidden="true">
+            <div class="gift-lid"><span></span></div>
+            <div class="gift-body"><i></i></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-heart">♥</div>
+          </div>
+        </div>
+
+        <div class="winner-ticker">
+          <b>HOT</b>
+          <span>陈** 刚刚参与并中奖</span>
+          <small>1 分钟前</small>
+        </div>
+        <button class="primary-btn" id="startBtn" type="button">✦ 立即开启我的礼包</button>
+        <p class="hint">仅限本次活动 · 每人 1 次机会</p>
+      </section>
+
+      <section class="screen screen-open" data-screen="open">
+        <div class="progress-line">
+          <span>剩余 1 次</span>
+        </div>
+        <h2 id="openTitle">点击礼盒，开启你的好礼</h2>
+        <p class="eyebrow" id="openSub">TAP TO OPEN</p>
+        <button class="gift-button" id="giftBtn" type="button" aria-label="点击礼盒开奖">
+          <span class="halo"></span>
+          <span class="gift-box gift-purple">
+            <span class="gift-lid"><span></span></span>
+            <span class="gift-body"><i></i></span>
+            <span class="gift-ribbon"></span>
+            <span class="gift-heart">♥</span>
+          </span>
+        </button>
+        <div class="draw-card" id="drawCard">
+          <span>GIFT PACKAGE</span>
+          <strong data-prize-title>礼包价值4940元</strong>
+          <b data-prize-price>¥ 4,940</b>
+        </div>
+        <p class="page-note">ⓘ 请勿刷新或关闭页面</p>
+      </section>
+
+      <section class="screen screen-result" data-screen="result">
+        <p class="eyebrow">★ CONGRATULATIONS ★</p>
+        <h2>恭喜你抽中</h2>
+        <p class="subtitle">一份专属女神的美学礼包</p>
+        <article class="prize-panel">
+          <div class="prize-head">
+            <div class="mini-gift" aria-hidden="true"></div>
+            <div>
+              <span>GIFT PACKAGE</span>
+              <h3 data-prize-title>礼包价值4940元</h3>
+              <p>总价值 <b data-prize-price>¥ 4,940</b></p>
+            </div>
+          </div>
+          <div class="items-title">
+            <span>✦ 礼包内含 3 项专业服务</span>
+            <b>3 ITEMS</b>
+          </div>
+          <div class="service-list" id="resultServices"></div>
+          <p class="notice-strip">⏱ 到店凭预约信息及兑奖码兑换 · 24h 内完成填写</p>
+        </article>
+        <button class="primary-btn" id="claimBtn" type="button">♥ 立即领取礼包</button>
+        <p class="hint">未领取的奖品将在 24 小时后失效</p>
+      </section>
+
+      <section class="screen screen-form" data-screen="form">
+        <nav class="sub-nav">
+          <button class="back-btn" id="backToResult" type="button">‹</button>
+          <strong>填写领奖信息</strong>
+          <span>2/3</span>
+        </nav>
+        <div class="prize-summary">
+          <div class="mini-gift" aria-hidden="true"></div>
+          <div>
+            <span>YOUR PRIZE</span>
+            <strong data-prize-title>礼包价值4940元</strong>
+          </div>
+          <b><span data-prize-price>¥ 4,940</span><br /><small>共 3 项</small></b>
+        </div>
+        <form id="claimForm" novalidate>
+          <label>
+            <span>*姓名 <small id="nameCount">0/20</small></span>
+            <input id="nameInput" maxlength="20" placeholder="请填写真实姓名" autocomplete="name" />
+          </label>
+          <label>
+            <span>*手机号</span>
+            <input id="phoneInput" inputmode="numeric" maxlength="11" placeholder="138 0000 0000" autocomplete="tel" />
+          </label>
+          <label>
+            <span>*兑奖门店地址 <small id="addressCount">0/60</small></span>
+            <input id="addressInput" maxlength="60" placeholder="请填写您希望到店兑奖的门店地址" />
+          </label>
+          <label>
+            <span>备注 <small id="remarkCount">0/100</small></span>
+            <textarea id="remarkInput" maxlength="100" placeholder="选填 · 对门店或预约时间的特殊要求"></textarea>
+          </label>
+          <div class="privacy-box">
+            <p>♥ 提交即视为同意《活动规则》与《隐私政策》</p>
+            <small>您的信息仅用于本次兑奖，我们会为您严格保密</small>
+          </div>
+        </form>
+        <div class="bottom-bar">
+          <button class="primary-btn" id="submitBtn" type="button" disabled>提交并生成兑奖凭证</button>
+        </div>
+      </section>
+
+      <section class="screen screen-voucher" data-screen="voucher">
+        <header class="voucher-top">
+          <div>
+            <span>✓ YOUR VOUCHER ✓</span>
+            <h2>兑奖凭证已生成</h2>
+          </div>
+          <b>3/3</b>
+        </header>
+        <article class="voucher-card" id="voucherCard">
+          <div class="voucher-ribbon">
+            <div>
+              <strong>安宁卡曼妍美容会所 · 兑奖凭证</strong>
+              <span>REDEMPTION VOUCHER</span>
+            </div>
+            <b id="voucherNo">NO.--------</b>
+          </div>
+          <div class="voucher-prize">
+            <div class="mini-gift big" aria-hidden="true"></div>
+            <div>
+              <span>PRIZE · 奖品</span>
+              <h3 data-prize-title>礼包价值4940元</h3>
+              <p>价值 <b data-prize-price>¥ 4,940</b></p>
+              <small>含 3 项专业服务</small>
+            </div>
+          </div>
+          <div class="voucher-services" id="voucherServices"></div>
+          <div class="redeem-code">
+            <span>兑奖码 · REDEEM CODE</span>
+            <strong id="redeemCode">----</strong>
+          </div>
+          <dl class="voucher-info">
+            <div><dt>收 货 人</dt><dd id="maskedName"></dd></div>
+            <div><dt>手 机 号</dt><dd id="maskedPhone"></dd></div>
+            <div><dt>兑奖地址</dt><dd id="voucherAddress"></dd></div>
+            <div><dt>有效期至</dt><dd id="validDate"></dd></div>
+            <div><dt>签发时间</dt><dd id="issueDate"></dd></div>
+          </dl>
+          <div class="voucher-notes">
+            <b>♥ 兑奖须知</b>
+            <p>· 凭兑奖码与手机号到门店核销</p>
+            <p>· 凭证有效期 90 天，过期自动失效</p>
+            <p>· 请妥善保管，以唯一手机号为准</p>
+          </div>
+        </article>
+        <button class="primary-btn" id="saveBtn" type="button">⬇ 保存凭证到相册</button>
+        <button class="secondary-btn" id="openRuleBottom" type="button">查看兑奖须知</button>
+      </section>
+    </main>
+
+    <div class="modal-mask" id="confirmModal" hidden>
+      <section class="confirm-dialog">
+        <h3>请确认兑奖门店地址</h3>
+        <p>兑奖凭证将使用你填写的门店服务地址：</p>
+        <strong id="confirmAddress"></strong>
+        <div class="dialog-actions">
+          <button class="secondary-btn" id="editAddressBtn" type="button">返回修改</button>
+          <button class="primary-btn compact" id="confirmSubmitBtn" type="button">确认提交</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sheet-mask" id="ruleSheet" hidden>
+      <section class="rule-sheet">
+        <span class="grabber"></span>
+        <h3>♥ 活动规则</h3>
+        <ol>
+          <li>每位用户限参与一次（以手机号为准）</li>
+          <li>抽奖后须填写领奖信息和服务门店地址</li>
+          <li>凭证含兑奖码，到店以“手机号+兑奖码”核销</li>
+          <li>凭证有效期 90 天，过期自动失效</li>
+          <li>最终解释权归品牌方所有</li>
+        </ol>
+        <button class="primary-btn" id="closeRuleBtn" type="button">我知道了</button>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
